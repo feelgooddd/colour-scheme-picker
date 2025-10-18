@@ -8,6 +8,7 @@ const selectedColourDisplay = document.querySelector(
   ".selected-colour-display"
 );
 
+//Get the data from the API, pass in the endpoint, hex and the mode.
 async function getData(endpoint, hex, mode) {
   const baseurl = "https://www.thecolorapi.com";
 
@@ -20,6 +21,10 @@ async function getData(endpoint, hex, mode) {
   return data;
 }
 
+// Function to populate the div with the selected Colour.
+// Calls getData and passes it the data from the inputs.
+// *Future Note: Separation of Concerns, this should be split into 2 functions*
+// **1 Function to render divs and 1 function to Add the colours and call getData**
 async function addColours() {
   const data = await getData(
     "scheme",
@@ -44,12 +49,28 @@ async function addColours() {
   selectedColourDisplay.innerHTML = html;
 }
 
+//Event listener on the Get Colour Scheme Button which invokes addColours.
 btnGetColours.addEventListener("click", () => addColours());
 
-// ChatGPT generated function to check contrast of Background
-// So that we can call the function to adjust the colour of the text
-// Inside each paragraph that displays the text inside of each
-// Colour pallete, that way text is never invisible.
+// Function to copy colour to clipboard.
+document.addEventListener("click", (e) => {
+  if (e.target.classList.contains("selected-colour-display__colour")) {
+    const hex = e.target.dataset.hex;
+    navigator.clipboard.writeText(hex);
+    alert(`Copied ${hex} to Clipboard`)
+  }
+});
+
+// Call Add colours when the page loads by default, so that the page is populated.
+addColours(); 
+
+
+
+
+// ChatGPT generated function to check contrast of Background.
+// We can call the function to adjust the colour of the text
+// inside each paragraph, that displays the text inside of each
+// colour pallette. This way the text is never invisible.
 // E.G if background is black, text should be white.
 
 function getContrastColor(hex) {
@@ -68,12 +89,3 @@ function getContrastColor(hex) {
   return brightness > 128 ? "#000000" : "#ffffff";
 }
 
-document.addEventListener("click", (e) => {
-  if (e.target.classList.contains("selected-colour-display__colour")) {
-    const hex = e.target.dataset.hex;
-    navigator.clipboard.writeText(hex);
-    alert(`Copied ${hex} to Clipboard`)
-  }
-});
-
-addColours(); // Call Add colours when the page loads by default, so that the page is populated.
