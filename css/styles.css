@@ -1,0 +1,127 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* body{
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+   justify-content: space-evenly
+
+} */
+
+
+/* Colour Selection Section */
+.colour-selection-container {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch; /* ensures children fill full width */
+  justify-content: center;
+  gap: 5px;
+  padding: 20px 50px;
+}
+
+#colour-selection__select-colour {
+  appearance: none;
+  width: 100%;
+  height: 60px;
+  padding: 0;
+  cursor: pointer;
+}
+
+#colour-selection__select-scheme {
+  padding: 1em 1.5em;
+  appearance: none;
+}
+#colour-selection__select-colour-btn {
+  padding-block: 20px;
+  padding-inline: 20px;
+}
+#colour-selection__select-colour-btn,
+#colour-selection__select-colour,
+#colour-selection__select-scheme,
+.selected-colour-display__colour {
+  background-color: white;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  cursor: pointer;
+  outline: none;
+}
+
+#colour-selection__select-colour-btn:hover,
+#colour-selection__select-colour:hover,
+#colour-selection__select-scheme:hover,
+.selected-colour-display__colour:hover {
+  border-color: #7d8187;
+}
+
+/* Remove internal padding in Chrome/Safari */
+#colour-selection__select-colour::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+/* Remove border inside the color swatch */
+#colour-selection__select-colour::-webkit-color-swatch {
+  border: none;
+}
+
+/*  Selected Colours Section */
+.selected-colour-display {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+  padding: 20px 50px;
+}
+.selected-colour-display__colour {
+  display: flex;
+  height: 200px;
+}
+
+.selected-colour-display__colour p {
+  align-self: end;
+  margin: 20px 10px;
+  line-height: 1.5;
+}
+
+@media only screen and (min-width: 600px) {
+  .selected-colour-display {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media only screen and (min-width: 800px) {
+  .selected-colour-display {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .colour-selection-container {
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
+  }
+  #colour-selection__select-scheme,
+  #colour-selection__select-colour-btn {
+    padding: 3em 4em;
+  }
+  #colour-selection__select-colour {
+    height: auto;
+    width: 30%;
+  }
+}
+
+@media only screen and (min-width: 1000px) {
+  .selected-colour-display {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+
+hr{
+    margin: 0px 50px;
+    color: black;
+    height: 3px;
+    background-color: black;
+}

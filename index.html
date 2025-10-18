@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Colour Scheme Picker</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script src="./js/app.js" defer></script>
+  </head>
+  <body>
+    <div class="colour-selection-container">
+      <input
+        type="color"
+        name="select-colour"
+        id="colour-selection__select-colour"
+      />
+      <select id="colour-selection__select-scheme">
+        <option>Monochrome</option>
+        <option>Monochrome-Dark</option>
+        <option>Monochrome-Light</option>
+        <option>Analogic</option>
+        <option>Complement</option>
+        <option>Analogic-Complement</option>
+        <option>Triad</option>
+        <option>Quad</option>
+
+      </select>
+      <button id="colour-selection__select-colour-btn">
+        Get Colour Scheme
+      </button>
+    </div>
+    <hr>
+    <div class="selected-colour-display">
+
+    </div>
+  </body>
+</html>
